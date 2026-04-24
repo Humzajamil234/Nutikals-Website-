@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Nutikals</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <span>🚚 Free Shipping on orders over ₨5000 &nbsp;|&nbsp; Pakistan's #1 Science-Based Skincare</span>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="https://nutikals.com/wp-content/uploads/2025/12/imgi_1_Nutikals_Logo.png" alt="Nutikals Logo" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="products.html">PRODUCTS</a></li>
+      <li><a href="contact.html" class="active">CONTACT US</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      <a href="products.html" class="cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <input type="text" placeholder="Search products..." id="searchInput" />
+    <button onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p>We're Here to Help</p>
+    <h1>Contact Us</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Contact Us</div>
+  </div>
+</div>
+
+<section class="section contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info-col">
+        <h2>Get In Touch</h2>
+        <p>If you've got great products you're making or looking to work with us then drop us a line.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Our Office</h4>
+            <p>Suit# 1007, 10th Floor, Crown Plaza<br>Shah Faisal Colony, Karachi, Pakistan</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email Us</h4>
+            <p><a href="mailto:nutikals224@gmail.com">nutikals224@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Monday – Friday: 09:00 to 18:00<br>Closed: Saturday, Sunday & Holidays</p>
+          </div>
+        </div>
+        <div class="contact-social">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="https://web.facebook.com/profile.php?id=61566789214946" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/clarita_by_nutikals" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-col">
+        <div class="contact-form-card">
+          <h2>Send a Message</h2>
+          <div id="contactFormMsg" style="display:none" class="form-success-msg">
+            <i class="fas fa-check-circle"></i> Thank you! We'll get back to you soon.
+          </div>
+          <div class="cf-group">
+            <label>Your Name *</label>
+            <input type="text" id="cfName" placeholder="Full Name" />
+          </div>
+          <div class="cf-group">
+            <label>Email Address *</label>
+            <input type="email" id="cfEmail" placeholder="your@email.com" />
+          </div>
+          <div class="cf-group">
+            <label>Website (Optional)</label>
+            <input type="url" id="cfWebsite" placeholder="https://..." />
+          </div>
+          <div class="cf-group">
+            <label>Message *</label>
+            <textarea id="cfMessage" rows="5" placeholder="Tell us how we can help..."></textarea>
+          </div>
+          <button class="btn-primary full-width" onclick="submitContactForm()">
+            Submit Now <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col brand-col">
+      <img src="https://nutikals.com/wp-content/uploads/2025/12/imgi_1_Nutikals_Logo.png" alt="Nutikals" class="footer-logo" />
+      <p>Where Science Meets With Nature. Pakistan's premier science-based skincare brand crafted with love.</p>
+      <div class="social-links">
+        <a href="https://web.facebook.com/profile.php?id=61566789214946" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/clarita_by_nutikals" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="contact-info">
+        <li><i class="fas fa-map-marker-alt"></i> Suit# 1007, 10th Floor, Crown Plaza Shah Faisal Colony, Karachi</li>
+        <li><i class="fas fa-envelope"></i> nutikals224@gmail.com</li>
+        <li><i class="fas fa-clock"></i> Mon–Fri: 09:00–18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Nutikals. All rights reserved.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/923000000000" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script src="main.js"></script>
+<script>
+function submitContactForm() {
+  const n = document.getElementById('cfName').value.trim();
+  const e = document.getElementById('cfEmail').value.trim();
+  const m = document.getElementById('cfMessage').value.trim();
+  if (!n || !e || !m) { alert('Please fill in required fields.'); return; }
+  document.getElementById('contactFormMsg').style.display = 'block';
+  document.getElementById('cfName').value = '';
+  document.getElementById('cfEmail').value = '';
+  document.getElementById('cfWebsite').value = '';
+  document.getElementById('cfMessage').value = '';
+}
+</script>
+</body>
+</html>

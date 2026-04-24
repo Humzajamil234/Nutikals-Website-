@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Nutikals</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>🚚 Free Shipping on orders over ₨5000 &nbsp;|&nbsp; Pakistan's #1 Science-Based Skincare</span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="https://nutikals.com/wp-content/uploads/2025/12/imgi_1_Nutikals_Logo.png" alt="Nutikals Logo" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="products.html" class="active">PRODUCTS</a></li>
+      <li><a href="contact.html">CONTACT US</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      <button class="cart-btn" onclick="openCart()">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <input type="text" placeholder="Search products..." id="searchInput" oninput="filterProducts()" />
+    <button onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p>Clarita by Nutikals</p>
+    <h1>Our Products</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Products</div>
+  </div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="products-filter-bar">
+      <div class="filter-left">
+        <span class="showing-text" id="showingText">Showing all 8 products</span>
+      </div>
+      <div class="filter-right">
+        <select onchange="sortProducts(this.value)">
+          <option value="default">Default Sorting</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="discount">Best Discount</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <div class="product-card" data-price="1500" data-discount="12" data-name="clarita hydra essence">
+        <div class="badge">-12%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.02-AM-1.jpeg" alt="Clarita Hydra Essence" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_7_IMG-20250521-WA0008.jpg" alt="Clarita Hydra Essence" />
+          <button class="quick-view-btn" onclick="openQuickView('Clarita Hydra Essence', 1700, 1500, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.02-AM-1.jpeg', 'A lightweight hydrating essence enriched with botanical extracts for deep moisture. Suitable for all skin types. Helps restore the skin\'s natural moisture barrier.', 12)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Clarita Hydra Essence</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,700</span>
+            <span class="new-price">₨ 1,500</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Clarita Hydra Essence', 1500, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.02-AM-1.jpeg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-price="1000" data-discount="20" data-name="clarita whitening face gel cleanser">
+        <div class="badge">-20%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg" alt="Clarita Whitening Face Gel Cleanser" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_10_post-2.jpg" alt="Clarita Whitening Face Gel Cleanser" />
+          <button class="quick-view-btn" onclick="openQuickView('Clarita Whitening Face Gel Cleanser', 1250, 1000, 'https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg', 'Powered by Niacinamide, this gel cleanser gently removes impurities while brightening skin tone. Reduces dark spots and controls oil production for a clearer complexion.', 20)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Clarita Whitening Face Gel Cleanser</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,250</span>
+            <span class="new-price">₨ 1,000</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Clarita Whitening Face Gel Cleanser', 1000, 'https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-price="1000" data-discount="20" data-name="clarita whitening face gel cleanser combo">
+        <div class="badge">-20%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg" alt="Clarita Whitening Face Gel Cleanser" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_10_post-2.jpg" alt="back" />
+          <button class="quick-view-btn" onclick="openQuickView('Clarita Whitening Gel Cleanser – Pack 2', 1250, 1000, 'https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg', 'Same powerful whitening gel cleanser with Niacinamide. Pack of 2 option for continuous skincare routine.', 20)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Clarita Whitening Gel Cleanser – Pack 2</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,250</span>
+            <span class="new-price">₨ 1,000</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Clarita Whitening Gel Cleanser – Pack 2', 1000, 'https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-price="1000" data-discount="20" data-name="acne cleanser">
+        <div class="badge">-20%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-1.jpeg" alt="Acne Cleanser" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2026/01/imgi_32_antiacnecleanserwithbox.jpg" alt="Acne Cleanser" />
+          <button class="quick-view-btn" onclick="openQuickView('Acne Cleanser', 1250, 1000, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-1.jpeg', 'Specially formulated anti-acne cleanser with powerful botanical extracts to clear pores, reduce breakouts and soothe inflamed skin. Gentle enough for daily use.', 20)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Acne Cleanser</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,250</span>
+            <span class="new-price">₨ 1,000</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Acne Cleanser', 1000, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-1.jpeg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-price="1000" data-discount="20" data-name="acne essence bha botanical">
+        <div class="badge">-20%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM.jpeg" alt="Acne Essence" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2026/01/imgi_18_acne_Essence.jpg" alt="Acne Essence" />
+          <button class="quick-view-btn" onclick="openQuickView('Acne Essence with BHA & Botanical Extract', 1250, 1000, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM.jpeg', 'Targets active breakouts with BHA (Beta Hydroxy Acid) and natural botanical extracts. Deeply exfoliates inside pores to prevent future acne and visibly clarify skin.', 20)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Acne Essence with BHA & Botanical Extract</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,250</span>
+            <span class="new-price">₨ 1,000</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Acne Essence with BHA & Botanical Extract', 1000, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM.jpeg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-price="1900" data-discount="5" data-name="acne combo">
+        <div class="badge">-5%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.00-AM.jpeg" alt="Acne Combo" />
+          <button class="quick-view-btn" onclick="openQuickView('Acne Combo', 2000, 1900, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.00-AM.jpeg', 'Best value combo pack for acne-prone skin. Includes the Acne Cleanser + Acne Essence for a complete anti-acne skincare routine. Save more, get clearer skin faster.', 5)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Acne Combo</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 2,000</span>
+            <span class="new-price">₨ 1,900</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Acne Combo', 1900, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.00-AM.jpeg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-price="450" data-discount="18" data-name="moisturizing lotion">
+        <div class="badge">-18%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.22.59-AM.jpeg" alt="Moisturizing Lotion" />
+          <button class="quick-view-btn" onclick="openQuickView('Moisturizing Lotion', 550, 450, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.22.59-AM.jpeg', 'A lightweight, non-greasy moisturizing lotion that deeply hydrates and nourishes the skin. Enriched with natural emollients to keep skin soft and supple all day long.', 18)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Moisturizing Lotion</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 550</span>
+            <span class="new-price">₨ 450</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Moisturizing Lotion', 450, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.22.59-AM.jpeg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-price="2250" data-discount="8" data-name="daily glow duo">
+        <div class="badge">-8%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-2.jpeg" alt="Your Daily Glow Duo" />
+          <button class="quick-view-btn" onclick="openQuickView('Your Daily Glow Duo', 2450, 2250, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-2.jpeg', 'Your perfect daily skincare duo for a glowing, radiant complexion. Combines the best of Nutikals hydrating and brightening formulas for morning and night use.', 8)">Quick View</button>
+        </div>
+        <div class="product-info">
+          <h3>Your Daily Glow Duo</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 2,450</span>
+            <span class="new-price">₨ 2,250</span>
+          </div>
+          <div class="qty-row">
+            <button onclick="changeQty(this, -1)">−</button>
+            <span class="qty">1</span>
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCartFromBtn(this, 'Your Daily Glow Duo', 2250, 'https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-2.jpeg')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeQuickView()"></div>
+<div class="quick-view-modal" id="quickViewModal">
+  <button class="modal-close" onclick="closeQuickView()"><i class="fas fa-times"></i></button>
+  <div class="modal-inner">
+    <div class="modal-img">
+      <img id="modalImg" src="" alt="" />
+    </div>
+    <div class="modal-details">
+      <span class="modal-badge" id="modalBadge"></span>
+      <h2 id="modalName"></h2>
+      <div class="price-row">
+        <span class="old-price" id="modalOldPrice"></span>
+        <span class="new-price" id="modalNewPrice"></span>
+      </div>
+      <div class="modal-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        <span>Verified Reviews</span>
+      </div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="modal-qty-row">
+        <button onclick="modalChangeQty(-1)">−</button>
+        <span id="modalQty">1</span>
+        <button onclick="modalChangeQty(1)">+</button>
+      </div>
+      <button class="add-to-cart full-width" id="modalAddBtn">
+        <i class="fas fa-shopping-bag"></i> Add to Cart
+      </button>
+      <div class="modal-meta">
+        <span><i class="fas fa-shield-alt"></i> Dermatologist Tested</span>
+        <span><i class="fas fa-leaf"></i> 100% Natural</span>
+        <span><i class="fas fa-shipping-fast"></i> Free on ₨5000+</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+    <button onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Subtotal:</span>
+      <span id="cartTotal">₨ 0</span>
+    </div>
+    <button class="btn-primary full-width" onclick="openCheckout()">
+      Proceed to Checkout <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay" onclick="closeCheckout()"></div>
+<div class="checkout-modal" id="checkoutModal">
+  <button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+  <div class="checkout-inner">
+    <div class="checkout-left">
+      <h2><i class="fas fa-lock"></i> Secure Checkout</h2>
+      <div class="checkout-form" id="checkoutForm">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="cName" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="cPhone" placeholder="03XX-XXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>Email (Optional)</label>
+          <input type="email" id="cEmail" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <textarea id="cAddress" placeholder="House #, Street, Area, City" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <select id="cCity">
+            <option value="">Select City</option>
+            <option>Karachi</option>
+            <option>Lahore</option>
+            <option>Islamabad</option>
+            <option>Rawalpindi</option>
+            <option>Faisalabad</option>
+            <option>Multan</option>
+            <option>Peshawar</option>
+            <option>Quetta</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <div class="payment-options">
+            <label class="pay-opt active"><input type="radio" name="pay" value="cod" checked /> Cash on Delivery</label>
+            <label class="pay-opt"><input type="radio" name="pay" value="easypaisa" /> EasyPaisa</label>
+            <label class="pay-opt"><input type="radio" name="pay" value="jazzcash" /> JazzCash</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Order Notes (Optional)</label>
+          <input type="text" id="cNotes" placeholder="Any special instructions..." />
+        </div>
+        <button class="btn-primary full-width place-order-btn" onclick="placeOrder()">
+          <i class="fas fa-check-circle"></i> Place Order
+        </button>
+      </div>
+    </div>
+    <div class="checkout-right">
+      <h3>Order Summary</h3>
+      <div id="checkoutSummary"></div>
+      <div class="summary-totals">
+        <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal"></span></div>
+        <div class="summary-row"><span>Shipping</span><span id="sumShipping">Calculated at checkout</span></div>
+        <div class="summary-row total-row"><span>Total</span><span id="sumTotal"></span></div>
+      </div>
+      <div class="secure-badges">
+        <span><i class="fas fa-lock"></i> SSL Secured</span>
+        <span><i class="fas fa-shield-alt"></i> 100% Safe</span>
+        <span><i class="fas fa-undo"></i> Easy Returns</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="successOverlay"></div>
+<div class="success-modal" id="successModal">
+  <div class="success-content">
+    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+    <h2>Order Placed Successfully!</h2>
+    <p>Thank you for your order. Our team will contact you shortly on your provided number to confirm delivery.</p>
+    <div class="order-id-display">Order ID: <strong id="orderId"></strong></div>
+    <button class="btn-primary" onclick="closeSuccess()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/923000000000" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col brand-col">
+      <img src="https://nutikals.com/wp-content/uploads/2025/12/imgi_1_Nutikals_Logo.png" alt="Nutikals" class="footer-logo" />
+      <p>Where Science Meets With Nature. Pakistan's premier science-based skincare brand crafted with love.</p>
+      <div class="social-links">
+        <a href="https://web.facebook.com/profile.php?id=61566789214946" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/clarita_by_nutikals" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="contact-info">
+        <li><i class="fas fa-map-marker-alt"></i> Suit# 1007, 10th Floor, Crown Plaza Shah Faisal Colony, Karachi</li>
+        <li><i class="fas fa-envelope"></i> nutikals224@gmail.com</li>
+        <li><i class="fas fa-clock"></i> Mon–Fri: 09:00–18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Nutikals. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

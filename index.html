@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutikals — Where Science Meets With Nature</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>🚚 Free Shipping on orders over ₨5000 &nbsp;|&nbsp; Pakistan's #1 Science-Based Skincare</span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="https://nutikals.com/wp-content/uploads/2025/12/imgi_1_Nutikals_Logo.png" alt="Nutikals Logo" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">HOME</a></li>
+      <li><a href="products.html">PRODUCTS</a></li>
+      <li><a href="contact.html">CONTACT US</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      <a href="products.html" class="cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <input type="text" placeholder="Search products..." id="searchInput" />
+    <button onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image: url('https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.02-AM-1.jpeg')"></div>
+    <div class="hero-slide" style="background-image: url('https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-1.jpeg')"></div>
+    <div class="hero-slide" style="background-image: url('https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM.jpeg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tagline">Pakistan's Premium Skincare Brand</p>
+    <h1 class="hero-title">Where Science<br><span>Meets With</span><br>Nature</h1>
+    <p class="hero-sub">Formulated with nature's finest ingredients, backed by modern dermatology.</p>
+    <a href="products.html" class="btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-dots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>✦ Free Shipping over ₨5,000</span>
+    <span>✦ 100% Natural Ingredients</span>
+    <span>✦ Dermatologist Tested</span>
+    <span>✦ Science-Backed Formulas</span>
+    <span>✦ Clarita by Nutikals</span>
+    <span>✦ Free Shipping over ₨5,000</span>
+    <span>✦ 100% Natural Ingredients</span>
+    <span>✦ Dermatologist Tested</span>
+    <span>✦ Science-Backed Formulas</span>
+    <span>✦ Clarita by Nutikals</span>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">Best Sellers</p>
+      <h2 class="section-title">Featured Products</h2>
+      <div class="title-line"></div>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card" data-aos>
+        <div class="badge">-12%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.02-AM-1.jpeg" alt="Clarita Hydra Essence" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_7_IMG-20250521-WA0008.jpg" alt="Clarita Hydra Essence back" />
+        </div>
+        <div class="product-info">
+          <h3>Clarita Hydra Essence</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,700</span>
+            <span class="new-price">₨ 1,500</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('Clarita Hydra Essence', 1500, this)">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-aos>
+        <div class="badge">-20%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg" alt="Whitening Face Gel Cleanser" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2020/05/imgi_10_post-2.jpg" alt="Whitening Face Gel Cleanser back" />
+        </div>
+        <div class="product-info">
+          <h3>Clarita Whitening Face Gel Cleanser</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,250</span>
+            <span class="new-price">₨ 1,000</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('Clarita Whitening Face Gel Cleanser', 1000, this)">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-aos>
+        <div class="badge">-20%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-1.jpeg" alt="Acne Cleanser" />
+          <img class="img-hover" src="https://nutikals.com/wp-content/uploads/2026/01/imgi_32_antiacnecleanserwithbox.jpg" alt="Acne Cleanser back" />
+        </div>
+        <div class="product-info">
+          <h3>Acne Cleanser</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 1,250</span>
+            <span class="new-price">₨ 1,000</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('Acne Cleanser', 1000, this)">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-aos>
+        <div class="badge">-18%</div>
+        <div class="product-img-wrap">
+          <img class="img-main" src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.22.59-AM.jpeg" alt="Moisturizing Lotion" />
+        </div>
+        <div class="product-info">
+          <h3>Moisturizing Lotion</h3>
+          <div class="price-row">
+            <span class="old-price">₨ 550</span>
+            <span class="new-price">₨ 450</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('Moisturizing Lotion', 450, this)">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div class="view-all-wrap">
+      <a href="products.html" class="btn-outline">View All Products <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US SECTION -->
+<section class="why-us">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">Why Choose Us</p>
+      <h2 class="section-title">The Nutikals Difference</h2>
+      <div class="title-line"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+        <h3>100% Natural</h3>
+        <p>Crafted with pure botanical extracts, free from harmful chemicals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-flask"></i></div>
+        <h3>Science-Backed</h3>
+        <p>Every formula is developed by dermatologists and skincare scientists.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+        <h3>Free Shipping</h3>
+        <p>Enjoy free delivery on all orders above ₨5,000 across Pakistan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Dermatologist Tested</h3>
+        <p>Clinically tested and certified safe for all skin types.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">Customer Love</p>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="title-line"></div>
+      <div class="star-row">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        <span>10+ Verified Reviews</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-img">
+          <img src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.22.59-AM-1024x1024.jpeg" alt="Faiza Khan" />
+        </div>
+        <div class="review-body">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"After using this serum my skin became bright and hydrated. 100% recommended."</p>
+          <h4>Faiza Khan <span>Excellent 👌</span></h4>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-img">
+          <img src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.02-AM-1-819x1024.jpeg" alt="Uzma" />
+        </div>
+        <div class="review-body">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"Absolutely love the Nutikals Acne Cleanser! Keeps pores clear, reduces oil, and feels refreshing after every wash."</p>
+          <h4>Uzma</h4>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-img">
+          <img src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.01-AM-1-819x1024.jpeg" alt="Mrs. Kamran" />
+        </div>
+        <div class="review-body">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"I used whitening cleaning gel. Its results are amazing. I recommend 100%."</p>
+          <h4>Mrs. Kamran</h4>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-img">
+          <img src="https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg" alt="Sana Wasif" />
+        </div>
+        <div class="review-body">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"I have used this serum with gel cleanser. After using both, I found my skin radiant and clear."</p>
+          <h4>Sana Wasif</h4>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-img">
+          <img src="https://nutikals.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-02-at-11.23.02-AM-1-819x1024.jpeg" alt="Mrs. Jahanzeb" />
+        </div>
+        <div class="review-body">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"I saw a visible result after using this cleanser gel. It has niacinamide which controls oil and improved my overall skin texture."</p>
+          <h4>Mrs. Jahanzeb</h4>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-img">
+          <img src="https://nutikals.com/wp-content/uploads/2020/05/imgi_13_Whitning_Gel_Niacinamide.jpg" alt="Mrs. Faheem" />
+        </div>
+        <div class="review-body">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"After using it regularly my skin feels much smoother and cleaner. The niacinamide is helping with my skin tone — it looks more even and less dull."</p>
+          <h4>Mrs. Faheem</h4>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col brand-col">
+      <img src="https://nutikals.com/wp-content/uploads/2025/12/imgi_1_Nutikals_Logo.png" alt="Nutikals" class="footer-logo" />
+      <p>Where Science Meets With Nature. Pakistan's premier science-based skincare brand crafted with love.</p>
+      <div class="social-links">
+        <a href="https://web.facebook.com/profile.php?id=61566789214946" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/clarita_by_nutikals" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="contact-info">
+        <li><i class="fas fa-map-marker-alt"></i> Suit# 1007, 10th Floor, Crown Plaza Shah Faisal Colony, Karachi</li>
+        <li><i class="fas fa-envelope"></i> nutikals224@gmail.com</li>
+        <li><i class="fas fa-clock"></i> Mon–Fri: 09:00–18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Nutikals. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cartTotal">₨ 0</span>
+    </div>
+    <a href="products.html#checkout" class="btn-primary full-width" onclick="proceedCheckout()">Proceed to Checkout</a>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/923000000000" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script src="main.js"></script>
+</body>
+</html>
